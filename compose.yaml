@@ -1,0 +1,8 @@
+include:
+  - oci://dockersamples/labspace-content-dev
+  - ./compose.override.yaml
+
+services:
+  configurator:
+    environment:
+      PROJECT_CLONE_URL: https://github.com/${REPO_OWNER:-spurin}/${REPO_NAME:-rest-labspace}

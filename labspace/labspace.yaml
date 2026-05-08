@@ -1,0 +1,38 @@
+metadata:
+  id: spurin/rest-labspace
+  sourceRepo: github.com/spurin/rest-labspace
+  contentVersion: 0.2.0
+  author: James Spurin
+
+title: REST API Fundamentals
+description: |
+  Hands-on playground for learning REST APIs. Click controls in the Character
+  Lab and watch a character react in real time, or run the equivalent curl
+  command yourself in the IDE terminal - both drive the same API. Covers GET,
+  PUT, PATCH, DELETE, and POST. By James Spurin.
+
+sections:
+  - title: Welcome
+    contentPath: 00-welcome.md
+  - title: GET - read state
+    contentPath: 01-get.md
+  - title: PUT - replace a sub-resource
+    contentPath: 02-put-hair.md
+  - title: PUT / DELETE on collection items
+    contentPath: 03-accessories.md
+  - title: PATCH - multi-field update
+    contentPath: 04-patch.md
+  - title: POST - trigger an action
+    contentPath: 05-interactions.md
+
+# The Labspace runtime always pins the IDE as the first tab. The services
+# listed below appear after it: Character Lab, then Swagger UI.
+services:
+  - id: app
+    title: Character Lab
+    url: http://localhost:3031
+    icon: face
+  - id: api
+    title: Swagger UI
+    url: http://localhost:8000/docs
+    icon: api

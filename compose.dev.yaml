@@ -1,0 +1,30 @@
+# Local-development overlay: adds build directives + watch reload on top of
+# compose.override.yaml. Use this when you're iterating on the app code
+# itself (not when running the published images).
+#
+#   docker compose -f compose.override.yaml -f compose.dev.yaml up --build --watch
+#
+services:
+  backend:
+    build: ./backend
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./backend/app
+          target: /app/app
+        - action: rebuild
+          path: ./backend/requirements.txt
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE: http://localhost:8000
+    develop:
+      watch:
+        - action: rebuild
+          path: ./frontend/src
+        - action: rebuild
+          path: ./frontend/package.json
+        - action: rebuild
+          path: ./frontend/index.html

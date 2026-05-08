@@ -1,0 +1,25 @@
+services:
+  backend:
+    image: spurin/rest-labspace-backend:latest
+    container_name: rest-labspace-backend
+    ports:
+      - "8000:8000"
+    environment:
+      CORS_ORIGINS: "*"
+    labels:
+      # Required for the Labspace host-port-republisher to expose this port
+      # on the workspace's localhost (so curls in the IDE terminal hit
+      # http://localhost:8000 successfully).
+      labspace-resource: "true"
+
+  frontend:
+    image: spurin/rest-labspace-frontend:latest
+    container_name: rest-labspace-frontend
+    ports:
+      # 3030 is reserved by the Labspace shell, so the Character Lab
+      # publishes on 3031 and is surfaced as a tab via labspace.yaml.
+      - "3031:80"
+    depends_on:
+      - backend
+    labels:
+      labspace-resource: "true"
